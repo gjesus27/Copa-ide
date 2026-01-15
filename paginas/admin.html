@@ -1,0 +1,23 @@
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AT2sZ9DT_vX9KDB0nqj2ugqUiP_ST1EUe8UVTIASUo",
+        authDomain: "copa-ide.firebaseapp.com",
+        projectId: "copa-ide",
+        storageBucket: "copa-ide.firebasestorage.app",
+        messagingSenderId: "369367826002",
+        appId: "1:369367826002:web:6edf8af8e15f42f40a733F"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Protege a página ADMIN
+    onAuthStateChanged(auth, (user) => {
+        if (!user) {
+            window.location.href = "login.html"; // redireciona quem não está logado
+        }
+    });
+</script>

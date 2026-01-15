@@ -1,0 +1,77 @@
+<!-- paginas/painel-jogadores.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel - Copa IDE</title>
+  <link rel="stylesheet" href="./painel.css">
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <img src="https://i.ibb.co/xSQJMFfm/logo-ci.png" style="height:50px;">
+    <h2>Painel Copa IDE</h2>
+  </div>
+  <button id="logoutBtn">Sair</button>
+</header>
+
+<div class="box-actions">
+  <button onclick="showSection('jogadorBox')">Cadastrar Jogador</button>
+  <button onclick="showSection('timeBox')">Cadastrar Time</button>
+  <button onclick="showSection('comissaoBox')">Cadastrar Comissão</button>
+</div>
+
+<!-- JOGADOR -->
+<div id="jogadorBox" class="section-box" style="display:block;">
+  <h3>Cadastrar Jogador</h3>
+  <label>Nome</label><input id="jogadorNome" type="text">
+  <label>Idade</label><input id="jogadorIdade" type="number">
+  <label>Posição</label><input id="jogadorPosicao" type="text">
+  <label>Categoria</label>
+  <select id="jogadorCategoria">
+    <option>Sub-6</option><option>Sub-8</option><option>Sub-10</option>
+    <option>Sub-12</option><option>Sub-14</option><option>Sub-16</option><option>Sub-18</option>
+  </select>
+  <label>Time</label><input id="jogadorTime" type="text">
+  <label>Foto (URL)</label><input id="jogadorFoto" type="text">
+  <button class="save-btn" onclick="salvarJogador()">Salvar Jogador</button>
+</div>
+
+<!-- TIME -->
+<div id="timeBox" class="section-box">
+  <h3>Cadastrar Time</h3>
+  <label>Nome do Time</label><input id="timeNome" type="text">
+  <label>Categorias</label>
+  <select id="timeCategorias" multiple>
+    <option>Sub-6</option><option>Sub-8</option><option>Sub-10</option>
+    <option>Sub-12</option><option>Sub-14</option><option>Sub-16</option><option>Sub-18</option>
+  </select>
+  <label>Escudo (URL)</label><input id="timeEscudo" type="text">
+  <button class="save-btn" onclick="salvarTime()">Salvar Time</button>
+</div>
+
+<!-- COMISSÃO -->
+<div id="comissaoBox" class="section-box">
+  <h3>Cadastrar Comissão</h3>
+  <label>Nome</label><input id="comissaoNome" type="text">
+  <label>Função</label>
+  <select id="comissaoFuncao"><option>Técnico</option><option>Auxiliar</option><option>Preparador Físico</option></select>
+  <label>Time</label><input id="comissaoTime" type="text">
+  <label>Foto (URL)</label><input id="comissaoFoto" type="text">
+  <button class="save-btn" onclick="salvarComissao()">Salvar Comissão</button>
+</div>
+
+<!-- listas internas (opcional) -->
+<h3 style="text-align:center;margin-top:30px">Listagens (Painel)</h3>
+<div id="listas-painel" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;">
+  <div id="lista-jogadores-painel"></div>
+  <div id="lista-times-painel"></div>
+  <div id="lista-comissao-painel"></div>
+</div>
+
+<!-- importa o script do painel -->
+<script type="module" src="../js/painel.js"></script>
+</body>
+</html>

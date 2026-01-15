@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copa IDE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="interface">
+      <div class="logo">
+          <img src="https://i.ibb.co/xSQJMFfm/logo-ci.png" alt="Logo Copa IDE">
+      </div>
+
+      <nav class="menu-desktop">
+          <ul>
+              <li><a href="index.html">Início</a></li>
+              <li><a href="paginas/bid.html">BID</a></li>
+              <li><a href="paginas/classificacao.html">Classificação</a></li>
+              <li><a href="paginas/loja.html">Loja</a></li>
+          </ul>
+      </nav>
+  </div>
+
+  <div class="btn-contato">
+        <a href="#">
+            <button>Contato</button>
+        </a>
+    </div>
+</header>
+
+<body>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD0T_VsKDBhQ8mjgZUFh_5TI6eU8vTA5Uo",
+    authDomain: "copa-ide.firebaseapp.com",
+    projectId: "copa-ide",
+    storageBucket: "copa-ide.firebasestorage.app",
+    messagingSenderId: "369356782602",
+    appId: "1:369356782602:web:6edfa81ef5f42f4da733f3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Só pra testar
+  console.log("🔥 Firebase conectado!");
+</script>
+
+
+</html>

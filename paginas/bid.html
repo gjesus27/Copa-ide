@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BID - Copa IDE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bid.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div id="container">
+
+    <div class="logo-central">
+        <img src="https://i.ibb.co/xSQJMFfm/logo-ci.png" alt="Logo Copa IDE">
+    </div>
+
+    <div class="input-group">
+        <div class="input-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <input id="search" type="text" class="input-field" placeholder="Pesquisar atleta">
+    </div>
+
+    <!-- 🔥 FILTROS DINÂMICOS -->
+    <div class="filtros-container">
+
+        <select id="filtro-categoria" class="filtro-select">
+            <option value="">Todas as categorias</option>
+        </select>
+
+        <select id="filtro-time" class="filtro-select">
+            <option value="">Todos os times</option>
+        </select>
+
+    </div>
+
+    <ul class="items" id="lista-jogadores"></ul>
+
+</div>
+
+<script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import { 
+        getFirestore, 
+        collection, 
+        getDocs 
+    } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+    // 🔥 CONFIG FIREBASE
+    const firebaseConfig = {
+      apiKey: "AIzaSyD0T_VsKDBhQ8mjgZUFh_5TI6eU8vTA5Uo",
+      authDomain: "copa-ide.firebaseapp.com",
+      projectId: "copa-ide",
+      storageBucket: "copa-ide.firebasestorage.app",
+      messagingSenderId: "369356782602",
+      appId: "1:369356782602:web:6edfa81ef5f42f4da733f3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const lista = document.getElementById("lista-jogadores");
+    const filtroCategoria = document.getElementById("filtro-categoria");
+    const filtroTime = document.getElementById("filtro-time");
+    const searchInput = document.getElementById("search");
+
+    let jogadores = []; // memória local
+    let times = [];
+
+    /* ============================================================
+       🔥 CARREGAR FILTROS (Categorias e Times)
+    ============================================================= */
+
+    async function carregarFiltros() {
+
+        // ---- Times ----
+        const timesSnapshot = await getDocs(collection(db, "times"));
+        timesSnapshot.forEach((docItem) => {
+            const t = docItem.data();
+            times.push(t.nome);
+
+            filtroTime.innerHTML += `
+                <option value="${t.nome}">${t.nome}</option>
+            `;
+        });
+
+        // ---- Categorias (busca dentro dos jogadores) ----
+        const catSet = new Set();
+
+        const jogadoresSnapshot = await getDocs(collection(db, "jogadores"));
+        jogadoresSnapshot.forEach((docItem) => {
+            const j = docItem.data();
+            if (j.categoria) catSet.add(j.categoria);
+        });
+
+        [...catSet].forEach(cat => {
+            filtroCategoria.innerHTML += `
+                <option value="${cat}">${cat}</option>
+            `;
+        });
+    }
+
+    /* ============================================================
+       🔥 CARREGAR JOGADORES
+    ============================================================= */
+
+    async function carregarJogadores() {
+        jogadores = [];
+
+        const querySnapshot = await getDocs(collection(db, "jogadores"));
+
+        querySnapshot.forEach((docItem) => {
+            jogadores.push(docItem.data());
+        });
+
+        renderizarJogadores();
+    }
+
+    /* ============================================================
+       🔥 FILTRAR + EXIBIR
+    ============================================================= */
+
+    function renderizarJogadores() {
+        lista.innerHTML = "";
+
+        const termo = searchInput.value.toLowerCase();
+        const categoriaFiltro = filtroCategoria.value;
+        const timeFiltro = filtroTime.value;
+
+        jogadores
+            .filter(j => 
+                (j.nome.toLowerCase().includes(termo)) &&
+                (categoriaFiltro === "" || j.categoria === categoriaFiltro) &&
+                (timeFiltro === "" || j.time === timeFiltro)
+            )
+            .forEach(j => {
+                lista.innerHTML += `
+                    <li class="item">
+                        <div class="item-image">
+                            <img src="${j.foto}" alt="${j.nome}">
+                        </div>
+                        <div class="item-content">
+                            <h2 class="item-title">${j.nome}</h2>
+                            <p class="item-subtitle">
+                                <i class="fa-regular fa-futbol"></i>
+                                Time: ${j.time}
+                            </p>
+                            <p class="item-description">
+                                POSIÇÃO: ${j.posicao} - IDADE: ${j.idade}
+                            </p>
+                            <p class="item-description">
+                                Categoria: ${j.categoria}
+                            </p>
+                        </div>
+                    </li>
+                `;
+            });
+    }
+
+    /* ============================================================
+       🔥 EVENTOS DE FILTRO
+    ============================================================= */
+
+    searchInput.addEventListener("input", renderizarJogadores);
+    filtroCategoria.addEventListener("change", renderizarJogadores);
+    filtroTime.addEventListener("change", renderizarJogadores);
+
+    /* ============================================================
+       🔥 INICIAR TUDO
+    ============================================================= */
+
+    carregarJogadores();
+    carregarFiltros();
+
+</script>
+
+</body>
+</html>
